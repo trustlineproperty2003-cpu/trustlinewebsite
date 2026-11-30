@@ -25,8 +25,10 @@
 'use strict';
 
 // ============================================================
-// CONFIGURATION — ⚠️ REPLACE THESE VALUES WITH YOUR EMAILJS IDS
+// CONFIGURATION — WEB3FORMS (PRIMARY) + FORMSUBMIT (FALLBACK)
 // ============================================================
+var WEB3FORMS_ACCESS_KEY      = '343cc76d-efa6-4cf7-963a-809cd51e8303'; // Get free key at https://web3forms.com
+
 var EMAILJS_PUBLIC_KEY        = 'YOUR_PUBLIC_KEY';          // Account > General > Public Key
 var EMAILJS_SERVICE_ID        = 'YOUR_SERVICE_ID';          // Email Services > your service
 var EMAILJS_TEMPLATE_CALL     = 'YOUR_CALL_TEMPLATE_ID';    // Template for Book a Call form
@@ -35,6 +37,40 @@ var EMAILJS_TEMPLATE_INQUIRY  = 'YOUR_INQUIRY_TEMPLATE_ID'; // Template for Prop
 
 var WHATSAPP_PHONE            = '918429192003';             // Country code + number (no +)
 var BUSINESS_NAME             = 'TrustLine Properties';
+
+function postLeadPayload(url, body) {
+  return fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function (response) {
+    return response.json().catch(function () { return {}; }).then(function (data) {
+      if (response.ok && (data.success === true || data.success === 'true')) {
+        return data;
+      }
+      throw new Error(data.message || 'Lead submission failed');
+    });
+  });
+}
+
+function sendLeadRequest(leadData) {
+  if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
+    var web3Payload = Object.assign({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: leadData._subject || ('New Lead - ' + BUSINESS_NAME),
+      from_name: leadData['Client Name'] || 'TrustLine Website Visitor'
+    }, leadData);
+    delete web3Payload._subject;
+    delete web3Payload._template;
+    delete web3Payload._captcha;
+
+    return postLeadPayload('https://api.web3forms.com/submit', web3Payload).catch(function (err) {
+      console.warn('Web3Forms failed, falling back to FormSubmit:', err);
+      return postLeadPayload('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', leadData);
+    });
+  }
+  return postLeadPayload('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', leadData);
+}
 
 // ============================================================
 // VALIDATION HELPERS
@@ -224,11 +260,7 @@ function initBookCallForm() {
       "_captcha": "false"
     };
 
-    fetch('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(leadData)
-    })
+    sendLeadRequest(leadData)
       .then(function () {
         // Hide form, show success
         form.style.display = 'none';
@@ -317,11 +349,7 @@ function initContactForm() {
       "_captcha": "false"
     };
 
-    fetch('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(contactLeadData)
-    })
+    sendLeadRequest(contactLeadData)
       .then(function () {
         // Replace form content with success message
         var wrapper = form.parentElement || form;
@@ -408,11 +436,7 @@ function initPropertyInquiryForm() {
       "_captcha": "false"
     };
 
-    fetch('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(inquiryLeadData)
-    })
+    sendLeadRequest(inquiryLeadData)
       .then(function () {
         var successHtml = [
           '<div class="inquiry-success" role="alert" style="text-align:center;padding:32px 16px;background:#f0fff4;border:1px solid #9ae6b4;border-radius:8px;">',

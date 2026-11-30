@@ -1970,6 +1970,18 @@
     }
 
     // 7. Form Submission Handler
+    const WEB3FORMS_ACCESS_KEY = '343cc76d-efa6-4cf7-963a-809cd51e8303';
+
+    async function postLandingLead(url, payload) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      return res.ok && (data.success === true || data.success === 'true');
+    }
+
     async function handleFormSubmit(formId, btnId) {
       const form = document.getElementById(formId);
       const btn = document.getElementById(btnId);
@@ -1984,35 +1996,53 @@
       btn.innerText = 'Sending Lead...';
       btn.disabled = true;
 
+      const leadPayload = {
+        "Client Name": name,
+        "Phone Number": phone,
+        "Preferred Area": area,
+        "Form Source": "Landing Page Lead Form (" + formId + ")",
+        "Page URL": window.location.href,
+        "Submitted At": new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+        "_subject": "🔥 New Landing Lead: " + name + " (" + phone + ")",
+        "_template": "table",
+        "_captcha": "false"
+      };
+
+      let sent = false;
       try {
-        await fetch('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            "Client Name": name,
-            "Phone Number": phone,
-            "Preferred Area": area,
-            "Form Source": "Landing Page Lead Form (" + formId + ")",
-            "Page URL": window.location.href,
-            "Submitted At": new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-            "_subject": "🔥 New Landing Lead: " + name + " (" + phone + ")",
-            "_template": "table",
-            "_captcha": "false"
-          })
-        });
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
+          const web3Payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: leadPayload._subject,
+            from_name: name,
+            ...leadPayload
+          };
+          delete web3Payload._subject;
+          delete web3Payload._template;
+          delete web3Payload._captcha;
+          sent = await postLandingLead('https://api.web3forms.com/submit', web3Payload);
+        }
+        if (!sent) {
+          sent = await postLandingLead('https://formsubmit.co/ajax/trustlineproperty2003@gmail.com', leadPayload);
+        }
       } catch (err) {
-        console.warn('FormSubmit notice:', err);
+        console.warn('Lead submission error:', err);
       }
 
-      btn.innerText = '✓ Call Booked!';
-      btn.style.backgroundColor = '#2a9d45';
+      if (sent) {
+        btn.innerText = '✓ Call Booked!';
+        btn.style.backgroundColor = '#2a9d45';
+      } else {
+        btn.innerText = 'Call +91 84291 92003';
+        btn.style.backgroundColor = '#c0392b';
+      }
 
       setTimeout(() => {
         btn.innerText = origText;
         btn.style.backgroundColor = '';
         btn.disabled = false;
-        if (form) form.reset();
-        closeBookModal();
+        if (sent && form) form.reset();
+        if (sent) closeBookModal();
       }, 3000);
     }
   </script>

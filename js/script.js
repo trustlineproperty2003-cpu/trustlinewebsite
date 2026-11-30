@@ -192,24 +192,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 6. REAL-TIME FORM VALIDATION & DIRECT EMAIL LEAD DELIVERY ---
   const TARGET_LEAD_EMAIL = 'trustlineproperty2003@gmail.com';
+  const WEB3FORMS_ACCESS_KEY = '343cc76d-efa6-4cf7-963a-809cd51e8303';
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_LEAD_EMAIL}`;
 
+  const isWeb3FormsConfigured = () =>
+    WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY';
+
+  const postLeadJson = async (url, body) => {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    const result = await response.json().catch(() => ({}));
+    const ok = response.ok && (result.success === true || result.success === 'true');
+    return { success: ok, data: result };
+  };
+
   const sendLeadToEmail = async (payload) => {
+    // Primary: Web3Forms (no domain-activation or expiry issues)
+    if (isWeb3FormsConfigured()) {
+      try {
+        const web3Payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: payload._subject || 'New Lead - TrustLine Properties',
+          from_name: payload['Client Name'] || 'TrustLine Website Visitor',
+          ...payload
+        };
+        delete web3Payload._subject;
+        delete web3Payload._template;
+        delete web3Payload._captcha;
+
+        const web3Res = await postLeadJson(WEB3FORMS_ENDPOINT, web3Payload);
+        if (web3Res.success) return web3Res;
+        console.warn('Web3Forms returned non-success, falling back to FormSubmit:', web3Res.data);
+      } catch (err) {
+        console.warn('Web3Forms error, falling back to FormSubmit:', err);
+      }
+    }
+
+    // Fallback: FormSubmit
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json().catch(() => ({}));
-      return { success: true, data: result };
+      const fsRes = await postLeadJson(FORMSUBMIT_ENDPOINT, payload);
+      if (!fsRes.success) {
+        console.warn('FormSubmit returned non-success:', fsRes.data);
+      }
+      return fsRes;
     } catch (err) {
       console.warn('FormSubmit AJAX Notice:', err);
-      // Even if network blips or CORS block, we acknowledge submission
-      return { success: true, error: err };
+      return { success: false, error: err };
     }
   };
 
@@ -283,16 +318,20 @@ document.addEventListener('DOMContentLoaded', () => {
         "_captcha": "false"
       };
 
-      await sendLeadToEmail(leadPayload);
+      const res = await sendLeadToEmail(leadPayload);
 
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHtml;
       }
-      
-      formElement.reset();
-      if (isModal) closeModal();
-      showToast('Thank you! Your lead has been sent to our team at trustlineproperty2003@gmail.com. We will call you shortly.');
+
+      if (res && res.success) {
+        formElement.reset();
+        if (isModal) closeModal();
+        showToast('Thank you! Your lead has been sent to our team at trustlineproperty2003@gmail.com. We will call you shortly.');
+      } else {
+        showToast('Unable to submit online right now. Please call or WhatsApp us at +91 84291 92003.');
+      }
     });
   };
 
@@ -343,14 +382,19 @@ document.addEventListener('DOMContentLoaded', () => {
         "_captcha": "false"
       };
 
-      await sendLeadToEmail(contactPayload);
+      const res = await sendLeadToEmail(contactPayload);
 
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHtml;
       }
-      contactPageForm.reset();
-      showToast('Thank you! Your message has been sent to trustlineproperty2003@gmail.com. Our team will contact you shortly.');
+
+      if (res && res.success) {
+        contactPageForm.reset();
+        showToast('Thank you! Your message has been sent to trustlineproperty2003@gmail.com. Our team will contact you shortly.');
+      } else {
+        showToast('Unable to send message right now. Please call or WhatsApp us at +91 84291 92003.');
+      }
     });
   }
 
