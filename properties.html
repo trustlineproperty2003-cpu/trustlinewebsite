@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Land for Sale in Prayagraj | Plots | Trustline Property</title>
-  <meta name="description" content="Browse verified land listings in Prayagraj — residential plots, agricultural land &amp; commercial sites. Filter by location and price. UP RERA registered.">
+  <title>Plots for Sale in Prayagraj – Verified Land Listings</title>
+  <meta name="description" content="Browse residential and commercial plots for sale in Prayagraj. Clear documents, transparent rates and registry help from Trustline Property.">
   <link rel="canonical" href="https://www.trustlineproperty.com/properties.html">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trustline Property">
   <meta property="og:url" content="https://www.trustlineproperty.com/properties.html">
-  <meta property="og:title" content="Land for Sale in Prayagraj | Plots | Trustline Property">
-  <meta property="og:description" content="Browse verified land listings in Prayagraj — residential plots, agricultural land &amp; commercial sites. Filter by location and price. UP RERA registered.">
+  <meta property="og:title" content="Plots for Sale in Prayagraj – Verified Land Listings">
+  <meta property="og:description" content="Browse residential and commercial plots for sale in Prayagraj. Clear documents, transparent rates and registry help from Trustline Property.">
   <meta property="og:image" content="https://www.trustlineproperty.com/images/hero-bg.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Land for Sale in Prayagraj | Plots | Trustline Property">
-  <meta name="twitter:description" content="Browse verified land listings in Prayagraj — residential plots, agricultural land &amp; commercial sites. Filter by location and price. UP RERA registered.">
+  <meta name="twitter:title" content="Plots for Sale in Prayagraj – Verified Land Listings">
+  <meta name="twitter:description" content="Browse residential and commercial plots for sale in Prayagraj. Clear documents, transparent rates and registry help from Trustline Property.">
   <meta name="twitter:image" content="https://www.trustlineproperty.com/images/hero-bg.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,9 +73,30 @@
       </button>
       <ul class="navbar__menu" id="navMenu">
         <li><a href="index.html" class="nav-link">HOME</a></li>
+        <li><a href="properties.html" class="nav-link nav-link--active" aria-current="page">Properties</a></li>
         <li><a href="blogs.html" class="nav-link">Blogs</a></li>
         <li><a href="about.html" class="nav-link">About Us</a></li>
         <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+        <li class="nav-item nav-item--brochure" data-brochure-dropdown>
+          <button type="button"
+                  class="btn btn--outline navbar__brochure-btn brochure-dropdown-toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="navbarBrochureMenu">
+            Download Brochure
+            <svg class="brochure-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="brochure-dropdown-menu" id="navbarBrochureMenu" role="menu" hidden>
+            <li role="none">
+              <a href="/brochures/52-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">52 Bigha Land Catalogue</a>
+            </li>
+            <li role="none">
+              <a href="/brochures/11-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">11 Bigha Land Catalogue</a>
+            </li>
+          </ul>
+        </li>
       </ul>
       <button class="btn btn--gold navbar__cta" id="openModal">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
@@ -90,22 +112,28 @@
         <span class="section-label modal__eyebrow">Free Consultation</span>
         <h3 class="modal__title" id="modalTitle">Book a Call with Our Expert</h3>
         <p class="modal__subtitle">We'll get back to you within 2 hours on working days.</p>
+        <p class="modal__location-hint" id="modalLocationHint" hidden></p>
         <button class="modal__close" id="closeModal" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal__body">
         <form id="bookCallForm" novalidate>
           <div class="form-group">
             <label class="form-label" for="modal-name">Your Name <span style="color:var(--gold)">*</span></label>
-            <input class="form-input" type="text" id="modal-name" name="from_name" placeholder="e.g. Ramesh Gupta" required autocomplete="name">
+            <input class="form-input" type="text" id="modal-name" name="from_name" placeholder="Your full name" required autocomplete="name">
           </div>
           <div class="form-group">
             <label class="form-label" for="modal-phone">Phone Number <span style="color:var(--gold)">*</span></label>
-            <input class="form-input" type="tel" id="modal-phone" name="phone" placeholder="+91 XXXXX XXXXX" required autocomplete="tel">
+            <input class="form-input" type="tel" id="modal-phone" name="phone" placeholder="10-digit mobile number" required autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-budget">Budget <span style="color:var(--text-dark); font-size:0.8rem">(Optional)</span></label>
+            <input class="form-input" type="text" id="modal-budget" name="budget" placeholder="Your budget (optional)">
           </div>
           <div class="form-group">
             <label class="form-label" for="modal-time">Preferred Time <span style="color:var(--text-dark); font-size:0.8rem">(Optional)</span></label>
-            <input class="form-input" type="text" id="modal-time" name="preferred_time" placeholder="e.g. Morning, After 5 PM">
+            <input class="form-input" type="text" id="modal-time" name="preferred_time" placeholder="Preferred time (optional)">
           </div>
+          <input type="hidden" id="modal-interested-location" name="interested_location" value="">
           <button type="submit" class="btn btn--gold btn--full">Send Request &rarr;</button>
         </form>
         <div class="modal__success" id="modalSuccess">
@@ -125,365 +153,104 @@
 
   <main>
 
-    <!-- ===== 1. PAGE HERO ===== -->
-    <section class="page-hero" aria-label="Properties page hero">
-      <div class="page-hero__overlay"></div>
-      <div class="container page-hero__content fade-in-up">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb__list">
-            <li class="breadcrumb__item"><a href="index.html" class="breadcrumb__link">Home</a></li>
-            <li class="breadcrumb__item breadcrumb__item--sep" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </li>
-            <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">Properties</li>
-          </ol>
-        </nav>
-        <h1 class="page-hero__title">Explore Land Listings in Prayagraj</h1>
-        <p class="page-hero__subtitle">Browse verified, RERA-compliant land listings across all major localities of Prayagraj — residential, commercial, and agricultural plots.</p>
+    <!-- ===== 4. AREA GUIDES SCROLLING SHOWCASE ===== -->
+    <section class="plocs-section" id="primeLocationsSection" aria-labelledby="prime-locations-heading">
+      <div class="container plocs-header">
+        <h2 id="prime-locations-heading" class="section-title">Land Around Prayagraj: Area Guides</h2>
+        <p class="section-subtitle">Benefits of buying land in the areas where Trustline Property works. Tell us your budget and we will share what is currently available.</p>
       </div>
-    </section>
 
-    <!-- ===== 2. FILTER BAR ===== -->
-    <section class="properties-filter-section" aria-label="Filter properties">
-      <div class="container">
-        <div class="properties-filter fade-in-up" role="group" aria-label="Property type filter">
-          <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            All Listings
-          </button>
-          <button class="filter-btn" data-filter="sale" aria-pressed="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Land for Sale
-          </button>
-          <button class="filter-btn" data-filter="wanted" aria-pressed="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Land Wanted
-          </button>
-          <div class="filter__results-count" aria-live="polite" aria-atomic="true">
-            Showing <strong id="resultsCount">6</strong> listings
+      <div class="plocs-scroll-container" id="plocsScrollContainer">
+        <div class="plocs-spacer">
+          <div class="plocs-sticky-panel" id="plocsStickyPanel">
+            <div class="plocs-grid">
+
+              <!-- Left Column: Pagination, Static SEO Slide Copy, CTA Button -->
+              <div class="plocs-left">
+                <div class="plocs-pagination" role="tablist" aria-label="Area guide slides">
+                  <button type="button" class="plocs-dot is-active" data-plocs-dot="0" aria-label="Go to slide 1"></button>
+                  <button type="button" class="plocs-dot" data-plocs-dot="1" aria-label="Go to slide 2"></button>
+                  <button type="button" class="plocs-dot" data-plocs-dot="2" aria-label="Go to slide 3"></button>
+                  <button type="button" class="plocs-dot" data-plocs-dot="3" aria-label="Go to slide 4"></button>
+                </div>
+
+                <div class="plocs-slides-stage">
+                  <article class="plocs-slide is-active" data-plocs-slide="0" data-location-name="Shankargarh" data-cta-text="Ask About Land Near Shankargarh" data-bg-color="#0A0A0A" data-text-color="#F5F5F0">
+                    <h2 class="plocs-slide-title">Benefits of Buying Land Near Shankargarh</h2>
+                    <p class="plocs-slide-desc">Shankargarh lies across the Yamuna from Prayagraj city, and our office is here, so site visits and local record checks are easier. The state has proposed an industrial hub in this area. Buyers look for larger parcels for farming, farmhouses and commercial use.</p>
+                    <div class="plocs-mobile-thumb">
+                      <img src="/images/Garhwa_fort_temple.jpg" alt="Land near Shankargarh, Prayagraj" loading="lazy" width="960" height="1280" class="plocs-mobile-img plocs-img--temple">
+                    </div>
+                  </article>
+
+                  <article class="plocs-slide" data-plocs-slide="1" data-location-name="Chitrakoot Corridor" data-cta-text="Ask About Land Near Chitrakoot Corridor" data-bg-color="#0A0A0A" data-text-color="#F5F5F0">
+                    <h2 class="plocs-slide-title">Benefits of Buying Land Near the Chitrakoot–Prayagraj Highway</h2>
+                    <p class="plocs-slide-desc">A four-lane, access-controlled highway between Chitrakoot, Rajapur and Prayagraj has been proposed. If built, it would improve access to Chitrakoot Dham and the villages along the route. Buyers consider this land for farming, tourism-linked and commercial use. Always check the final alignment.</p>
+                    <div class="plocs-mobile-thumb">
+                      <img src="/images/chitrakoot.webp" alt="Land near Chitrakoot and Rajapur, Prayagraj corridor" loading="lazy" width="900" height="600" class="plocs-mobile-img">
+                    </div>
+                  </article>
+
+                  <article class="plocs-slide" data-plocs-slide="2" data-location-name="Soraon" data-cta-text="Ask About Land Near Soraon" data-bg-color="#0A0A0A" data-text-color="#F5F5F0">
+                    <h2 class="plocs-slide-title">Benefits of Buying Land Near Ganga Expressway, Soraon</h2>
+                    <p class="plocs-slide-desc">The Ganga Expressway ends at Judapur Dandu near Soraon, on the Prayagraj bypass (NH-19), giving a faster road link towards western Uttar Pradesh. An industrial corridor has also been proposed in the Soraon area. Buyers look at warehouse, commercial and long-term holding land.</p>
+                    <div class="plocs-mobile-thumb">
+                      <img src="/images/ganga%20expresh.jpg" alt="Land near Ganga Expressway and Soraon, Prayagraj" loading="lazy" width="480" height="320" class="plocs-mobile-img">
+                    </div>
+                  </article>
+
+                  <article class="plocs-slide" data-plocs-slide="3" data-location-name="Naini" data-cta-text="Ask About Land Near Naini" data-bg-color="#0A0A0A" data-text-color="#F5F5F0">
+                    <h2 class="plocs-slide-title">Benefits of Buying Land Near Naini</h2>
+                    <p class="plocs-slide-desc">Naini is Prayagraj's long-established industrial area on the Yamuna, close to the Saraswati Hi-Tech City and an inland container depot. Buyers look here for industrial, warehouse and plotted-housing land with established roads and city access.</p>
+                    <div class="plocs-mobile-thumb">
+                      <img src="/images/nani%20.webp" alt="Land near Naini Industrial Area, Prayagraj" loading="lazy" width="800" height="600" class="plocs-mobile-img">
+                    </div>
+                  </article>
+                </div>
+
+                <div class="plocs-cta-wrap">
+                  <button type="button" class="btn btn--gold plocs-cta-btn" id="plocsEnquireBtn">
+                    Ask About Land Near Shankargarh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Column: Grid Background & Sliding Image Frame (Desktop >= 768px) -->
+              <div class="plocs-right">
+                <div class="plocs-image-frame">
+                  <div class="plocs-image-track" id="plocsImageTrack">
+                    <div class="plocs-image-item">
+                      <img src="/images/Garhwa_fort_temple.jpg" alt="Land near Shankargarh, Prayagraj" loading="lazy" width="960" height="1280" class="plocs-slide-img plocs-img--temple">
+                    </div>
+                    <div class="plocs-image-item">
+                      <img src="/images/chitrakoot.webp" alt="Land near Chitrakoot and Rajapur, Prayagraj corridor" loading="lazy" width="900" height="600" class="plocs-slide-img">
+                    </div>
+                    <div class="plocs-image-item">
+                      <img src="/images/ganga%20expresh.jpg" alt="Land near Ganga Expressway and Soraon, Prayagraj" loading="lazy" width="480" height="320" class="plocs-slide-img">
+                    </div>
+                    <div class="plocs-image-item">
+                      <img src="/images/nani%20.webp" alt="Land near Naini Industrial Area, Prayagraj" loading="lazy" width="800" height="600" class="plocs-slide-img">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ===== 3. PROPERTIES GRID ===== -->
-    <section class="properties-section section" aria-label="Property listings">
-      <div class="container">
-        <div class="properties-grid" id="propertiesGrid">
-
-          <!-- Card A: Naini Industrial Plot (sale) -->
-          <article class="listing-card fade-in-up" data-type="sale" data-delay="0" aria-label="Naini Industrial Plot for Sale">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder" role="img" aria-label="Naini Industrial Plot photo">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
-              <button class="listing-card__save" aria-label="Save Naini Industrial Plot to favourites">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Naini, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Naini Industrial Plot</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  1200 sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Industrial/Commercial</span>
-              </div>
-              <div class="listing-card__price">₹55 – 65 Lakh</div>
-              <p class="listing-card__desc">Prime location in Naini's industrial corridor with excellent road access, power supply, and proximity to major factories and logistics hubs. Ideal for industrial shed, warehouse, or commercial use.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--gold btn--sm" aria-label="View details of Naini Industrial Plot">View Details</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about Naini plot">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I'm%20interested%20in%20the%20Naini%20Industrial%20Plot%20(1200%20sq.mt)" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about Naini plot" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card B: Civil Lines Premium (sale) -->
-          <article class="listing-card fade-in-up" data-type="sale" data-delay="100" aria-label="Civil Lines Premium Residential Plot">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder" role="img" aria-label="Civil Lines Premium plot photo">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
-              <span class="listing-card__badge listing-card__badge--premium" style="top:auto;bottom:12px;left:12px;right:auto;">Premium</span>
-              <button class="listing-card__save" aria-label="Save Civil Lines Premium plot to favourites">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Civil Lines, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Civil Lines Premium Plot</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  800 sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Residential</span>
-              </div>
-              <div class="listing-card__price">₹1.2 – 1.5 Crore</div>
-              <p class="listing-card__desc">High-end residential plot in the most prestigious locality of Prayagraj. Surrounded by government bungalows, embassies, and premium residences. Perfect for luxury villa or upscale development.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--gold btn--sm" aria-label="View details of Civil Lines Premium plot">View Details</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about Civil Lines plot">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I'm%20interested%20in%20Civil%20Lines%20Premium%20Plot%20(800%20sq.mt)" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about Civil Lines plot" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card C: Jhunsi Riverside (sale) -->
-          <article class="listing-card fade-in-up" data-type="sale" data-delay="200" aria-label="Jhunsi Riverside Plot for Sale">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder" role="img" aria-label="Jhunsi Riverside plot photo">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
-              <button class="listing-card__save" aria-label="Save Jhunsi Riverside plot to favourites">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Jhunsi, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Jhunsi Riverside Land</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  2500 sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Residential/Agri</span>
-              </div>
-              <div class="listing-card__price">₹35 – 45 Lakh</div>
-              <p class="listing-card__desc">Spacious land parcel near the Ganga Expressway and riverfront development zone. Excellent appreciation potential due to rapid infrastructure growth in Jhunsi. Clear title documentation.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--gold btn--sm" aria-label="View details of Jhunsi Riverside plot">View Details</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about Jhunsi plot">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I'm%20interested%20in%20the%20Jhunsi%20Riverside%20Land%20(2500%20sq.mt)" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about Jhunsi plot" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card D: Phaphamau Highway (sale) -->
-          <article class="listing-card fade-in-up" data-type="sale" data-delay="0" aria-label="Phaphamau Highway Plot for Sale">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder" role="img" aria-label="Phaphamau Highway plot photo">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--sale">For Sale</span>
-              <button class="listing-card__save" aria-label="Save Phaphamau Highway plot to favourites">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Phaphamau, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Phaphamau Highway Plot</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  1500 sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Commercial/Mixed</span>
-              </div>
-              <div class="listing-card__price">₹38 – 48 Lakh</div>
-              <p class="listing-card__desc">High-visibility commercial plot with direct highway frontage on the Lucknow–Prayagraj highway corridor. Exceptional potential for petrol station, hotel, showroom, or commercial complex.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--gold btn--sm" aria-label="View details of Phaphamau Highway plot">View Details</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about Phaphamau plot">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I'm%20interested%20in%20Phaphamau%20Highway%20Plot%20(1500%20sq.mt)" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about Phaphamau plot" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card E: Wanted — Naini Industrial (wanted) -->
-          <article class="listing-card listing-card--wanted fade-in-up" data-type="wanted" data-delay="100" aria-label="Land Wanted: Naini Industrial Zone">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder listing-card__img-placeholder--wanted" role="img" aria-label="Naini Industrial Zone requirement">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--wanted">Land Wanted</span>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Naini Industrial Zone, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Requirement: Naini Industrial Land</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  1000+ sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Industrial</span>
-              </div>
-              <div class="listing-card__price listing-card__price--budget">Budget: ₹50 – 70 Lakh</div>
-              <p class="listing-card__desc">Serious buyer seeking 1000+ sq.mt industrial/commercial land in Naini's core industrial zone. Must have clear title, road access, and proximity to existing industrial setups. Immediate purchase possible.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--outline btn--sm" aria-label="View this land wanted requirement">View Requirement</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about Naini requirement">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I%20have%20land%20in%20Naini%20Industrial%20Zone%20that%20may%20match%20your%20requirement" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about Naini requirement" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card F: Wanted — Agricultural Jhunsi/Phaphamau (wanted) -->
-          <article class="listing-card listing-card--wanted fade-in-up" data-type="wanted" data-delay="200" aria-label="Land Wanted: Agricultural Land Jhunsi/Phaphamau">
-            <div class="listing-card__img-wrap">
-              <div class="listing-card__img-placeholder listing-card__img-placeholder--wanted" role="img" aria-label="Agricultural land requirement Jhunsi Phaphamau">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              </div>
-              <span class="listing-card__badge listing-card__badge--wanted">Land Wanted</span>
-            </div>
-            <div class="listing-card__body">
-              <div class="listing-card__location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Jhunsi / Phaphamau, Prayagraj
-              </div>
-              <h2 class="listing-card__title">Requirement: Agricultural Land (Jhunsi/Phaphamau)</h2>
-              <div class="listing-card__specs">
-                <span class="listing-card__spec">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg>
-                  3000+ sq.mt
-                </span>
-                <span class="listing-card__spec listing-card__spec--type">Agricultural</span>
-              </div>
-              <div class="listing-card__price listing-card__price--budget">Budget: ₹25 – 40 Lakh</div>
-              <p class="listing-card__desc">Investor client looking for agricultural land of 3000 sq.mt or more in Jhunsi or Phaphamau area. Must be accessible by road with clear ownership records (Khatauni/Khasra). Conversion potential preferred.</p>
-              <div class="listing-card__footer">
-                <a href="property-detail.html" class="btn btn--outline btn--sm" aria-label="View this agricultural land requirement">View Requirement</a>
-                <div class="listing-card__contacts">
-                  <a href="tel:+918429192003" class="listing-card__contact-icon" aria-label="Call about agricultural land requirement">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                  </a>
-                  <a href="https://wa.me/918429192003?text=Hi%2C%20I%20have%20agricultural%20land%20in%20Jhunsi%2FPhaphamau%20that%20may%20match%20your%20requirement" class="listing-card__contact-icon listing-card__contact-icon--wa" aria-label="WhatsApp about agricultural land requirement" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div><!-- /.properties-grid -->
-
-        <!-- No results message (hidden by default) -->
-        <div class="properties-no-results" id="noResults" hidden aria-live="polite">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <p>No listings found for this filter. <a href="contact.html">Contact us</a> to register your requirement.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== 4. WHY LIST WITH US ===== -->
-    <section class="why-list section section--light" aria-label="Why list or sell land with TrustLine Properties">
-      <div class="container">
-        <div class="section-header section-header--center fade-in-up">
-          <span class="section-label">For Landowners</span>
-          <h2 class="section-title">Why List Your Land with TrustLine?</h2>
-          <p class="section-subtitle">We work equally hard for sellers — getting you the best price with minimum hassle</p>
-        </div>
-        <div class="why-list__grid">
-          <div class="why-list__card fade-in-up" data-delay="0">
-            <div class="why-list__icon" aria-hidden="true">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <h3 class="why-list__title">Quick Processing</h3>
-            <p class="why-list__desc">Our network of verified buyers and pre-qualified investors means we can match your land to the right buyer faster than anyone else in Prayagraj. Most listings see serious enquiries within 7 days of registration.</p>
+      <!-- Plain static HTML SEO block below the showcase -->
+      <div class="container plocs-seo-wrap">
+        <div class="plocs-seo-box">
+          <h3 class="plocs-seo-heading">Land buying guide: areas around Prayagraj</h3>
+          <div class="plocs-seo-grid">
+            <p class="plocs-seo-item">Situated across the Yamuna from Prayagraj city, Shankargarh hosts our local office for convenient record checks and site visits. With state proposals identifying it as an industrial hub, buyers explore larger plots suited for farming, farmhouses, and commercial use.</p>
+            <p class="plocs-seo-item">Between Chitrakoot, Rajapur, and Prayagraj, a four-lane access-controlled highway route has been proposed. If constructed, it would ease travel toward Chitrakoot Dham. Buyers considering this stretch review agricultural, tourism-related, and roadside commercial land while verifying final alignment and revenue records.</p>
+            <p class="plocs-seo-item">Near Soraon on the Prayagraj bypass along NH-19, the Ganga Expressway meets its eastern endpoint at Judapur Dandu alongside an industrial corridor proposal. Buyers reviewing this corridor look at parcels suited for warehousing, commercial operations, and long-term land holding.</p>
+            <p class="plocs-seo-item">Across the Yamuna south of the city, Naini operates as an established industrial hub near Saraswati Hi-Tech City and an inland container depot. Buyers considering Naini focus on industrial plots, warehousing space, and plotted housing backed by existing road access.</p>
           </div>
-          <div class="why-list__card fade-in-up" data-delay="100">
-            <div class="why-list__icon" aria-hidden="true">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <h3 class="why-list__title">Best Price Guarantee</h3>
-            <p class="why-list__desc">Our professional property valuers assess your land at current market rates, ensuring you never undersell. We negotiate hard on your behalf and present only serious, financially qualified buyers.</p>
-          </div>
-          <div class="why-list__card fade-in-up" data-delay="200">
-            <div class="why-list__icon" aria-hidden="true">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <h3 class="why-list__title">Full Legal Support</h3>
-            <p class="why-list__desc">From Khatauni verification and encumbrance clearance to sale deed drafting and registry — our legal team handles every document so the transaction is airtight and hassle-free for both parties.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 5. CTA BANNER ===== -->
-    <section class="properties-cta section section--dark" aria-label="Register your land to sell">
-      <div class="container">
-        <div class="properties-cta__inner fade-in-up">
-          <div class="properties-cta__text">
-            <span class="section-label section-label--light">For Sellers</span>
-            <h2 class="properties-cta__heading">Have Land to Sell in Prayagraj?</h2>
-            <p class="properties-cta__sub">Register your land with TrustLine Properties for free. We connect you with thousands of verified buyers, handle all legal paperwork, and ensure you get the best market price — with zero stress.</p>
-            <ul class="properties-cta__list">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Free property listing &amp; valuation
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Access to 1000+ pre-qualified buyers
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Complete legal &amp; registry support
-              </li>
-            </ul>
-          </div>
-          <div class="properties-cta__actions">
-            <button class="btn btn--gold" id="openModal" aria-label="Register your land to sell with TrustLine Properties">
-              Register to Sell Today
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-            <a href="contact.html" class="btn btn--outline-light">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Visit Our Office
-            </a>
-          </div>
+          <p class="plocs-seo-disclaimer">Information about planned projects is based on public reports and may change. Verify title, records and land use before buying.</p>
         </div>
       </div>
     </section>
@@ -499,7 +266,7 @@
             <span class="logo__text" style="font-size:1.4rem">Trust<span class="logo__gold">Line</span></span>
             <span class="logo__sub">Properties</span>
           </a>
-          <p class="footer__tagline">Your trusted partner for land transactions in Prayagraj. RERA registered. Transparent. Reliable.</p>
+          <p class="footer__tagline">Buy &amp; Sell Land in Prayagraj with Trust. Certified UP RERA Real Estate Specialists.</p>
           <div class="footer__social">
             <a href="#" class="social-link" aria-label="Facebook" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
             <a href="#" class="social-link" aria-label="Instagram" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
@@ -508,58 +275,43 @@
           </div>
         </div>
         <div>
-          <h4 class="footer__col-title">Quick Links</h4>
+          <h3 class="footer__col-title">Quick Links</h3>
           <ul class="footer__links">
             <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="properties.html?type=sale">Land for Sale</a></li>
-            <li><a href="properties.html?type=wanted">Land Wanted</a></li>
-            <li><a href="blogs.html">Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer__col-title">Service Areas</h4>
+          <h3 class="footer__col-title">Locations</h3>
           <ul class="footer__links">
-            <li><a href="properties.html?location=naini">Naini</a></li>
-            <li><a href="properties.html?location=civil-lines">Civil Lines</a></li>
-            <li><a href="properties.html?location=jhunsi">Jhunsi</a></li>
-            <li><a href="properties.html?location=phaphamau">Phaphamau</a></li>
-            <li><a href="properties.html?location=allahpur">Allahpur</a></li>
-            <li><a href="properties.html?location=bamrauli">Bamrauli</a></li>
-            <li><a href="properties.html?location=kareli">Kareli</a></li>
-            <li><a href="properties.html?location=mundera">Mundera</a></li>
+            <li><a href="blogs.html#commercial-land">Commercial Land</a></li>
+            <li><a href="blogs.html#shankargarh">Shankargarh Plots</a></li>
+            <li><a href="blogs.html#chitrakoot">Chitrakoot Corridors</a></li>
+            <li><a href="blogs.html#commercial-highway">Commercial Highway Land</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer__col-title">Contact Us</h4>
+          <h3 class="footer__col-title">Contact Info</h3>
           <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Civil Lines, Prayagraj,<br>Uttar Pradesh - 211001</span>
+            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:trustlineproperty2003@gmail.com" style="color:inherit">trustlineproperty2003@gmail.com</a>
           </div>
           <div class="footer__contact-item">
             <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             <a href="tel:+918429192003" style="color:inherit">+91 84291 92003</a>
           </div>
           <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:trustlineproperty2003@gmail.com" style="color:inherit">trustlineproperty2003@gmail.com</a>
-          </div>
-          <div class="footer__contact-item">
-            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
+            <svg class="footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>021 Mishrapur Shankargarh Prayagraj 212106 Uttar Pradesh</span>
           </div>
         </div>
       </div>
       <div class="footer__bottom">
-        <div>
-          <p class="footer__rera">RERA Reg. No.: [RERA-UP-XXXXX] | This website is for informational purposes only. All property transactions are subject to applicable government regulations. TrustLine Properties is registered under UP RERA.</p>
-          <address style="font-style:normal; margin-top:8px; font-size:0.78rem; color:var(--text-dark)">
-            TrustLine Properties, Civil Lines, Prayagraj, Uttar Pradesh 211001 | 
-            <a href="tel:+918429192003" style="color:var(--text-dark)">+91 84291 92003</a>
-          </address>
-        </div>
-        <p class="footer__copyright">&copy; 2024 TrustLine Properties. All rights reserved.</p>
+        <p class="footer__rera">UP RERA Registered | 021 Mishrapur Shankargarh Prayagraj 212106 Uttar Pradesh | <a href="tel:+918429192003" style="color:var(--text-dark)">+91 84291 92003</a></p>
+        <p class="footer__copyright">&copy; 2026 TRUST LINE PROPERTY. All Rights Reserved. UP RERA Registered.</p>
       </div>
     </div>
   </footer>
@@ -569,45 +321,5 @@
   <script src="js/emailjs-handler.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    // Properties filter logic
-    (function() {
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.listing-card');
-      const resultsCount = document.getElementById('resultsCount');
-      const noResults = document.getElementById('noResults');
-
-      filterBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          filterBtns.forEach(function(b) { b.classList.remove('filter-btn--active'); b.setAttribute('aria-pressed', 'false'); });
-          btn.classList.add('filter-btn--active');
-          btn.setAttribute('aria-pressed', 'true');
-
-          var filter = btn.getAttribute('data-filter');
-          var count = 0;
-
-          cards.forEach(function(card) {
-            if (filter === 'all' || card.getAttribute('data-type') === filter) {
-              card.style.display = '';
-              count++;
-            } else {
-              card.style.display = 'none';
-            }
-          });
-
-          resultsCount.textContent = count;
-          noResults.hidden = count > 0;
-        });
-      });
-
-      // Handle URL params on load
-      var urlParams = new URLSearchParams(window.location.search);
-      var typeParam = urlParams.get('type');
-      if (typeParam) {
-        var targetBtn = document.querySelector('[data-filter="' + typeParam + '"]');
-        if (targetBtn) targetBtn.click();
-      }
-    })();
-  </script>
 </body>
 </html>

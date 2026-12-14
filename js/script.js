@@ -72,6 +72,106 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => toggleMobileNav(false));
   });
 
+  // --- 2B. BROCHURE DROPDOWN (Desktop & Mobile Drawer, Keyboard Accessible) ---
+  const brochureDropdowns = document.querySelectorAll('[data-brochure-dropdown]');
+
+  const closeBrochureDropdown = (dropdown, returnFocus = false) => {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu = dropdown.querySelector('.brochure-dropdown-menu');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+    if (returnFocus && toggle) toggle.focus();
+  };
+
+  const closeAllBrochureDropdowns = (except = null) => {
+    brochureDropdowns.forEach(dd => {
+      if (dd !== except) closeBrochureDropdown(dd, false);
+    });
+  };
+
+  brochureDropdowns.forEach(dropdown => {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu = dropdown.querySelector('.brochure-dropdown-menu');
+    const items = menu ? Array.from(menu.querySelectorAll('.brochure-dropdown-item')) : [];
+    if (!toggle || !menu) return;
+
+    const openDropdown = (focusFirst = false) => {
+      closeAllBrochureDropdowns(dropdown);
+      toggle.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      if (focusFirst && items.length) {
+        items[0].focus();
+      }
+    };
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeBrochureDropdown(dropdown, false);
+      } else {
+        openDropdown(false);
+      }
+    });
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        openDropdown(true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        openDropdown(false);
+        if (items.length) items[items.length - 1].focus();
+      } else if (e.key === 'Escape') {
+        closeBrochureDropdown(dropdown, true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const currentIdx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeBrochureDropdown(dropdown, true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
+        if (items[nextIdx]) items[nextIdx].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIdx = currentIdx > 0 ? currentIdx - 1 : items.length - 1;
+        if (items[prevIdx]) items[prevIdx].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        if (items[0]) items[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        if (items.length) items[items.length - 1].focus();
+      }
+    });
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        closeBrochureDropdown(dropdown, false);
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    brochureDropdowns.forEach(dropdown => {
+      if (!dropdown.contains(e.target)) {
+        closeBrochureDropdown(dropdown, false);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllBrochureDropdowns();
+    }
+  });
+
   // --- 3. ACCORDION FAQ SYSTEM (+ / - TOGGLE) ---
   const faqItems = document.querySelectorAll('.faq-item');
 

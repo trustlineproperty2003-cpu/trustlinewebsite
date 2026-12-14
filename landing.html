@@ -9,6 +9,7 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trustline Property" />
   <meta property="og:url" content="https://www.trustlineproperty.com/landing.html" />
   <meta property="og:title" content="Buy &amp; Sell Land in Prayagraj | Trustline Property" />
   <meta property="og:description" content="Buy and sell verified land in Prayagraj with Trustline Property. RERA registered experts for clear title plots in Civil Lines, Naini &amp; Ganga Expressway." />
@@ -127,13 +128,13 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 50px;
-      padding: 10px 24px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
       width: 100%;
-      max-width: 1280px;
+      max-width: 1460px;
       margin: 0 auto;
       transition: all 0.3s ease;
     }
@@ -176,11 +177,21 @@
       text-transform: uppercase;
     }
 
+    .header-capsule nav {
+      flex: 1;
+      display: flex;
+    }
+
     .nav-list {
       display: flex;
       align-items: center;
+      flex: 1;
       gap: 28px;
       list-style: none;
+    }
+
+    .nav-list > li:first-child {
+      margin-left: auto;
     }
 
     .nav-item a {
@@ -243,6 +254,88 @@
       background-color: #355f25;
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(66, 117, 47, 0.4);
+    }
+
+    .nav-item--brochure {
+      position: relative;
+      margin-left: auto;
+      margin-right: 12px;
+    }
+
+    .btn-header-brochure {
+      background: transparent;
+      border: 1.5px solid var(--gold-accent);
+      color: #8a6918;
+      font-family: var(--font-rubik);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .btn-header-brochure:hover,
+    .btn-header-brochure:focus-visible {
+      background: rgba(210, 165, 61, 0.14);
+      color: #6b4f0e;
+      outline: none;
+    }
+
+    .btn-header-brochure .brochure-chevron {
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-header-brochure[aria-expanded="true"] .brochure-chevron {
+      transform: rotate(180deg);
+    }
+
+    .brochure-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 245px;
+      background: #171B1F;
+      border: 1px solid rgba(210, 165, 61, 0.45);
+      border-radius: 12px;
+      padding: 6px;
+      list-style: none;
+      margin: 0;
+      z-index: 100;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .brochure-dropdown-menu[hidden] {
+      display: none;
+    }
+
+    .brochure-dropdown-item {
+      display: block;
+      padding: 10px 14px;
+      font-family: var(--font-rubik);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #E2E6EC;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .brochure-dropdown-item::after {
+      display: none !important;
+    }
+
+    .brochure-dropdown-item:hover,
+    .brochure-dropdown-item:focus-visible {
+      background: rgba(210, 165, 61, 0.16);
+      color: var(--gold-accent);
+      outline: none;
     }
 
     .mobile-menu-btn {
@@ -1212,7 +1305,13 @@
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1120px) {
+      .nav-list {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 960px) {
       .hero-container {
         padding: 16px 16px 40px;
       }
@@ -1241,6 +1340,35 @@
       }
       .mobile-menu-btn {
         display: flex;
+      }
+      .header-capsule nav {
+        flex: initial;
+      }
+      .nav-list > li:first-child {
+        margin-left: 0;
+      }
+      .nav-item--brochure {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn-header-brochure {
+        width: 100%;
+        justify-content: center;
+      }
+      .brochure-dropdown-menu {
+        position: static;
+        min-width: 0;
+        width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+      }
+      .brochure-dropdown-item {
+        text-align: center;
+        white-space: normal;
       }
       .btn-header-call {
         padding: 8px 16px;
@@ -1324,9 +1452,30 @@
         <nav>
           <ul class="nav-list" id="navList">
             <li class="nav-item"><a href="#home" class="active">HOME</a></li>
+            <li class="nav-item"><a href="properties.html">PROPERTIES</a></li>
             <li class="nav-item"><a href="blogs.html">BLOGS</a></li>
             <li class="nav-item"><a href="#about">ABOUT US</a></li>
             <li class="nav-item"><a href="#contact">CONTACT US</a></li>
+            <li class="nav-item nav-item--brochure" data-brochure-dropdown>
+              <button type="button"
+                      class="btn-header-brochure brochure-dropdown-toggle"
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                      aria-controls="landingBrochureMenu">
+                Download Brochure
+                <svg class="brochure-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="brochure-dropdown-menu" id="landingBrochureMenu" role="menu" hidden>
+                <li role="none">
+                  <a href="/brochures/52-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">52 Bigha Land Catalogue</a>
+                </li>
+                <li role="none">
+                  <a href="/brochures/11-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">11 Bigha Land Catalogue</a>
+                </li>
+              </ul>
+            </li>
           </ul>
         </nav>
 
@@ -1384,15 +1533,15 @@
           
           <form id="heroLeadForm" onsubmit="event.preventDefault(); handleFormSubmit('heroLeadForm', 'heroSubmitBtn');">
             <div class="form-group">
-              <input type="text" class="form-input" placeholder="Name" required />
+              <input type="text" class="form-input" placeholder="Your full name" required />
             </div>
             
             <div class="form-group">
-              <input type="tel" class="form-input" placeholder="Phone" required />
+              <input type="tel" class="form-input" placeholder="10-digit mobile number" required />
             </div>
             
             <div class="form-group">
-              <input type="email" class="form-input" placeholder="Email id" />
+              <input type="email" class="form-input" placeholder="Your email (optional)" />
             </div>
 
             <button type="submit" class="btn-form-submit" id="heroSubmitBtn">
@@ -1568,25 +1717,25 @@
             
             <div class="process-card">
               <span class="process-step-num">01</span>
-              <h4 class="process-card-title">Consultation &amp; Discovery</h4>
+              <h3 class="process-card-title">Consultation &amp; Discovery</h3>
               <p class="process-card-desc">We understand your budget, preferred location, and investment goals to shortlist the ideal land parcels.</p>
             </div>
 
             <div class="process-card">
               <span class="process-step-num">02</span>
-              <h4 class="process-card-title">Guided Site Visits</h4>
+              <h3 class="process-card-title">Guided Site Visits</h3>
               <p class="process-card-desc">Personal inspection of selected plots with exact boundary demarcation and neighborhood insights.</p>
             </div>
 
             <div class="process-card">
               <span class="process-step-num">03</span>
-              <h4 class="process-card-title">Legal &amp; Title Verification</h4>
+              <h3 class="process-card-title">Legal &amp; Title Verification</h3>
               <p class="process-card-desc">Rigorous vetting of Khatauni records, RERA compliance, encumbrance certificate, and circle rate validation.</p>
             </div>
 
             <div class="process-card">
               <span class="process-step-num">04</span>
-              <h4 class="process-card-title">Registry &amp; Mutation</h4>
+              <h3 class="process-card-title">Registry &amp; Mutation</h3>
               <p class="process-card-desc">Complete assistance with stamp duty calculation, Sub-Registrar registration, and land mutation (Dakhil Kharij).</p>
             </div>
 
@@ -1746,7 +1895,7 @@
             </div>
           </div>
           <p class="footer-desc">
-            TrustLine Properties is Prayagraj's dedicated land acquisition and disposal advisory. UP RERA registered with clear title verification.
+            Buy &amp; Sell Land in Prayagraj with Trust. Certified UP RERA Real Estate Specialists.
           </p>
         </div>
 
@@ -1754,41 +1903,40 @@
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links-list">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About TrustLine</a></li>
-            <li><a href="#categories">Land Categories</a></li>
-            <li><a href="#process">Buying Process</a></li>
-            <li><a href="#faq">Q &amp; A (FAQs)</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="properties.html">Properties</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
 
-        <!-- Areas Served -->
+        <!-- Locations -->
         <div class="footer-col">
-          <h4>Key Locations</h4>
+          <h4>Locations</h4>
           <ul class="footer-links-list">
-            <li><a href="#categories">Civil Lines Plots</a></li>
-            <li><a href="#categories">Naini Industrial &amp; Residential</a></li>
-            <li><a href="#categories">Jhunsi &amp; Andawa Corridor</a></li>
-            <li><a href="#categories">Ganga Expressway Plots</a></li>
-            <li><a href="#categories">Phaphamau Land</a></li>
+            <li><a href="blogs.html#commercial-land">Commercial Land</a></li>
+            <li><a href="blogs.html#shankargarh">Shankargarh Plots</a></li>
+            <li><a href="blogs.html#chitrakoot">Chitrakoot Corridors</a></li>
+            <li><a href="blogs.html#commercial-highway">Commercial Highway Land</a></li>
           </ul>
         </div>
 
         <!-- Contact Col -->
         <div class="footer-col">
-          <h4>Office &amp; Contact</h4>
+          <h4>Contact Info</h4>
           <ul class="footer-contact-info">
             <li class="footer-contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Civil Lines, Prayagraj, Uttar Pradesh - 211001</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:trustlineproperty2003@gmail.com" style="color: inherit; text-decoration: none;">trustlineproperty2003@gmail.com</a>
             </li>
             <li class="footer-contact-item">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>+91 84291 92003</span>
+              <a href="tel:+918429192003" style="color: inherit; text-decoration: none;">+91 84291 92003</a>
             </li>
             <li class="footer-contact-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span>trustlineproperty2003@gmail.com</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>021 Mishrapur Shankargarh Prayagraj 212106 Uttar Pradesh</span>
             </li>
           </ul>
         </div>
@@ -1796,8 +1944,8 @@
       </div>
 
       <div class="footer-bottom-bar">
-        <span>&copy; 2024 TrustLine Properties. All Rights Reserved. UP RERA Registered.</span>
-        <span>Made for Prayagraj Real Estate Excellence</span>
+        <span>&copy; 2026 TRUST LINE PROPERTY. All Rights Reserved. UP RERA Registered.</span>
+        <span>021 Mishrapur Shankargarh Prayagraj 212106 Uttar Pradesh</span>
       </div>
     </footer>
 
@@ -1817,13 +1965,19 @@
 
       <form id="popupForm" onsubmit="event.preventDefault(); handleFormSubmit('popupForm', 'modalSubmitBtn');">
         <div class="form-group">
-          <input type="text" class="form-input" placeholder="Full Name" required />
+          <input type="text" class="form-input" placeholder="Your full name" required />
         </div>
         <div class="form-group">
-          <input type="tel" class="form-input" placeholder="Phone Number" required />
+          <input type="tel" class="form-input" placeholder="10-digit mobile number" required />
         </div>
         <div class="form-group">
-          <input type="text" class="form-input" placeholder="Preferred Area (e.g. Naini, Jhunsi)" />
+          <select class="form-input" aria-label="Preferred Location">
+            <option value="Shankargarh">Shankargarh</option>
+            <option value="Chitrakoot–Prayagraj Corridor">Chitrakoot–Prayagraj Corridor</option>
+            <option value="Soraon (Ganga Expressway)">Soraon (Ganga Expressway)</option>
+            <option value="Naini">Naini</option>
+            <option value="Other / Not sure">Other / Not sure</option>
+          </select>
         </div>
 
         <button type="submit" class="btn-form-submit" id="modalSubmitBtn" style="margin-top: 10px;">
@@ -1846,12 +2000,62 @@
         navList.classList.toggle('is-open');
       });
 
-      navList.querySelectorAll('a').forEach(link => {
+      navList.querySelectorAll('a:not(.brochure-dropdown-item)').forEach(link => {
         link.addEventListener('click', () => {
           navList.classList.remove('is-open');
         });
       });
     }
+
+    // 1B. Brochure Dropdown (Desktop & Mobile Inline, Keyboard Accessible)
+    const brochureDropdowns = document.querySelectorAll('[data-brochure-dropdown]');
+    const closeLandingBrochure = (dd, returnFocus = false) => {
+      const toggle = dd.querySelector('.brochure-dropdown-toggle');
+      const menu = dd.querySelector('.brochure-dropdown-menu');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+      if (returnFocus && toggle) toggle.focus();
+    };
+    brochureDropdowns.forEach(dd => {
+      const toggle = dd.querySelector('.brochure-dropdown-toggle');
+      const menu = dd.querySelector('.brochure-dropdown-menu');
+      const items = menu ? Array.from(menu.querySelectorAll('.brochure-dropdown-item')) : [];
+      if (!toggle || !menu) return;
+      const openMenu = (focusFirst = false) => {
+        toggle.setAttribute('aria-expanded', 'true');
+        menu.hidden = false;
+        if (focusFirst && items.length) items[0].focus();
+      };
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+          closeLandingBrochure(dd, false);
+        } else {
+          openMenu(false);
+        }
+      });
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(true); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(false); if (items.length) items[items.length - 1].focus(); }
+        else if (e.key === 'Escape') { closeLandingBrochure(dd, true); }
+      });
+      menu.addEventListener('keydown', (e) => {
+        const idx = items.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeLandingBrochure(dd, true); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) items[(idx + 1) % items.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) items[(idx - 1 + items.length) % items.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); if (items[0]) items[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); if (items.length) items[items.length - 1].focus(); }
+      });
+      items.forEach(item => item.addEventListener('click', () => closeLandingBrochure(dd, false)));
+    });
+    document.addEventListener('click', (e) => {
+      brochureDropdowns.forEach(dd => { if (!dd.contains(e.target)) closeLandingBrochure(dd, false); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') brochureDropdowns.forEach(dd => closeLandingBrochure(dd, false));
+    });
 
     // 2. Smooth Scroll & Active Nav Highlighting
     const navLinks = document.querySelectorAll('.nav-item a[href^="#"]');

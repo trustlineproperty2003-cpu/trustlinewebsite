@@ -228,11 +228,13 @@ function initBookCallForm() {
     e.preventDefault();
     clearAllFieldErrors(form);
 
-    var nameInput  = form.querySelector('[name="from_name"]');
-    var phoneInput = form.querySelector('[name="phone"]');
-    var timeInput  = form.querySelector('[name="preferred_time"]');
-    var submitBtn  = form.querySelector('[type="submit"]');
-    var hasErrors  = false;
+    var nameInput     = form.querySelector('[name="from_name"]');
+    var phoneInput    = form.querySelector('[name="phone"]');
+    var budgetInput   = form.querySelector('[name="budget"]');
+    var timeInput     = form.querySelector('[name="preferred_time"]');
+    var locationInput = form.querySelector('[name="interested_location"]');
+    var submitBtn     = form.querySelector('[type="submit"]');
+    var hasErrors     = false;
 
     // Validation
     if (!nameInput || nameInput.value.trim().length < 2) {
@@ -248,6 +250,9 @@ function initBookCallForm() {
     // Loading state
     setButtonLoading(submitBtn, true);
 
+    var interestedLocation = locationInput ? locationInput.value.trim() : '';
+    var budgetVal = budgetInput ? budgetInput.value.trim() : '';
+
     var leadData = {
       "Client Name": nameInput.value.trim(),
       "Phone Number": phoneInput.value.trim(),
@@ -255,10 +260,17 @@ function initBookCallForm() {
       "Form Source": "Book A Call Form",
       "Page URL": window.location.href,
       "Submitted At": new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      "_subject": "🔥 New Book A Call Lead: " + nameInput.value.trim() + " (" + phoneInput.value.trim() + ")",
+      "_subject": "🔥 New Book A Call Lead: " + nameInput.value.trim() + " (" + phoneInput.value.trim() + ")" + (interestedLocation ? " [" + interestedLocation + "]" : ""),
       "_template": "table",
       "_captcha": "false"
     };
+
+    if (budgetVal) {
+      leadData["Budget"] = budgetVal;
+    }
+    if (interestedLocation) {
+      leadData["Interested location"] = interestedLocation;
+    }
 
     sendLeadRequest(leadData)
       .then(function () {

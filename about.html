@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us | Trustline Property Prayagraj | Land Specialists</title>
-  <meta name="description" content="Learn about Trustline Property, Prayagraj's RERA registered land specialists. Explore verified plots, trusted advisory &amp; land deals in Shankargarh, UP." />
+  <title>About Trustline Property | Land Dealers in Prayagraj</title>
+  <meta name="description" content="Trustline Property helps families and investors buy and sell land in Prayagraj with clear documents and honest advice. Know our team and approach." />
   <link rel="canonical" href="https://www.trustlineproperty.com/about.html" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Trustline Property" />
   <meta property="og:url" content="https://www.trustlineproperty.com/about.html" />
-  <meta property="og:title" content="About Us | Trustline Property Prayagraj | Land Specialists" />
-  <meta property="og:description" content="Learn about Trustline Property, Prayagraj's RERA registered land specialists. Discover our verified plots, trusted advisory, and land deals in Shankargarh &amp; UP." />
+  <meta property="og:title" content="About Trustline Property | Land Dealers in Prayagraj" />
+  <meta property="og:description" content="Trustline Property helps families and investors buy and sell land in Prayagraj with clear documents and honest advice. Know our team and approach." />
   <meta property="og:image" content="https://www.trustlineproperty.com/images/about-company.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About Us | Trustline Property Prayagraj | Land Specialists" />
-  <meta name="twitter:description" content="Learn about Trustline Property, Prayagraj's RERA registered land specialists. Discover our verified plots, trusted advisory, and land deals in Shankargarh &amp; UP." />
+  <meta name="twitter:title" content="About Trustline Property | Land Dealers in Prayagraj" />
+  <meta name="twitter:description" content="Trustline Property helps families and investors buy and sell land in Prayagraj with clear documents and honest advice. Know our team and approach." />
   <meta name="twitter:image" content="https://www.trustlineproperty.com/images/about-company.jpg" />
 
   <!-- Google Fonts: Inter, Montserrat, Rubik, Monda, Playfair Display -->
@@ -50,13 +51,34 @@
       <!-- Desktop Nav Items -->
       <nav class="nav-menu" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">HOME</a>
+        <a href="properties.html" class="nav-link">Properties</a>
         <a href="blogs.html" class="nav-link">Blogs</a>
         <a href="about.html" class="nav-link active">About Us</a>
         <a href="contact.html" class="nav-link">Contact Us</a>
       </nav>
 
-      <!-- Book a Call Button (Top-Right) & Mobile Hamburger -->
+      <!-- Download Brochure, Book a Call Button (Top-Right) & Mobile Hamburger -->
       <div class="header-actions">
+        <div class="brochure-dropdown" data-brochure-dropdown>
+          <button type="button"
+                  class="btn btn-outline-gold btn-pill brochure-dropdown-toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="desktopBrochureMenu">
+            Download Brochure
+            <svg class="brochure-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="brochure-dropdown-menu" id="desktopBrochureMenu" role="menu" hidden>
+            <li role="none">
+              <a href="/brochures/52-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">52 Bigha Land Catalogue</a>
+            </li>
+            <li role="none">
+              <a href="/brochures/11-bigha-land-prayagraj-trustline.pdf" download class="brochure-dropdown-item" role="menuitem">11 Bigha Land Catalogue</a>
+            </li>
+          </ul>
+        </div>
         <button class="btn btn-gold btn-pill open-modal-btn">BOOK A CALL</button>
         <button class="hamburger-btn" aria-label="Toggle navigation menu">
           <span></span>
@@ -72,9 +94,30 @@
   <aside class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <div class="mobile-nav-list">
       <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="properties.html" class="mobile-nav-link">Properties</a>
       <a href="blogs.html" class="mobile-nav-link">Blogs</a>
       <a href="about.html" class="mobile-nav-link active">About Us</a>
       <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+      <div class="mobile-brochure-group" data-brochure-dropdown>
+        <button type="button"
+                class="btn btn-outline-gold btn-pill mobile-brochure-toggle brochure-dropdown-toggle"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="mobileBrochureMenu">
+          Download Brochure
+          <svg class="brochure-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <ul class="mobile-brochure-list brochure-dropdown-menu" id="mobileBrochureMenu" role="menu" hidden>
+          <li role="none">
+            <a href="/brochures/52-bigha-land-prayagraj-trustline.pdf" download class="mobile-brochure-item brochure-dropdown-item" role="menuitem">52 Bigha Land Catalogue</a>
+          </li>
+          <li role="none">
+            <a href="/brochures/11-bigha-land-prayagraj-trustline.pdf" download class="mobile-brochure-item brochure-dropdown-item" role="menuitem">11 Bigha Land Catalogue</a>
+          </li>
+        </ul>
+      </div>
     </div>
     <div style="margin-top: auto;">
       <button class="btn btn-gold open-modal-btn" style="width: 100%;">BOOK A CALL</button>
@@ -90,7 +133,7 @@
     <div class="container">
       <div class="about-cinema-hero-content">
         <span class="about-cinema-tag">OUR LEGACY &bull; PRAYAGRAJ SPECIALISTS</span>
-        <h1 class="about-cinema-hero-title">ABOUT US</h1>
+        <h1 class="about-cinema-hero-title">About Trustline Property – Land Dealers in Prayagraj</h1>
         <div>
           <button class="btn-cinema-gold open-modal-btn">FIND PROPERTIES</button>
         </div>
@@ -348,24 +391,24 @@
 
         <!-- Col 2: Quick Links -->
         <div class="footer-col">
-          <h4 class="footer-heading">Quick Links</h4>
+          <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links-list">
             <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="properties.html" class="footer-link">Properties</a></li>
+            <li><a href="blogs.html" class="footer-link">Blogs</a></li>
             <li><a href="about.html" class="footer-link">About Us</a></li>
-            <li><a href="blogs.html" class="footer-link">Blogs &amp; Guides</a></li>
             <li><a href="contact.html" class="footer-link">Contact Us</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Prime Locations (Shankargarh & Chitrakoot Focused) -->
+        <!-- Col 3: Locations -->
         <div class="footer-col">
-          <h4 class="footer-heading">Prayagraj Hubs</h4>
+          <h3 class="footer-heading">Locations</h3>
           <ul class="footer-links-list">
-            <li><a href="blogs.html#commercial-land" class="footer-link">Commercial Land Prayagraj</a></li>
+            <li><a href="blogs.html#commercial-land" class="footer-link">Commercial Land</a></li>
             <li><a href="blogs.html#shankargarh" class="footer-link">Shankargarh Plots</a></li>
             <li><a href="blogs.html#chitrakoot" class="footer-link">Chitrakoot Corridors</a></li>
-            <li><a href="blogs.html#agricultural-land" class="footer-link">Agricultural Land</a></li>
-            <li><a href="blogs.html#highway-land" class="footer-link">Commercial Highway Land</a></li>
+            <li><a href="blogs.html#commercial-highway" class="footer-link">Commercial Highway Land</a></li>
           </ul>
         </div>
 
@@ -395,28 +438,27 @@
       <form id="modalContactForm" novalidate>
         <div class="form-group">
           <label class="form-label" for="modalName">Name <span class="req">*</span></label>
-          <input type="text" id="modalName" name="name" class="form-control" placeholder="Enter your full name" required />
+          <input type="text" id="modalName" name="name" class="form-control" placeholder="Your full name" required />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="modalPhone">Phone <span class="req">*</span></label>
-          <input type="tel" id="modalPhone" name="phone" class="form-control" placeholder="+91 84291 92003" required />
+          <input type="tel" id="modalPhone" name="phone" class="form-control" placeholder="10-digit mobile number" required />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="modalEmail">Email</label>
-          <input type="email" id="modalEmail" name="email" class="form-control" placeholder="Enter your email" />
+          <input type="email" id="modalEmail" name="email" class="form-control" placeholder="Your email (optional)" />
         </div>
 
         <div class="form-group">
           <label class="form-label" for="modalLocation">Preferred Location</label>
           <select id="modalLocation" name="location" class="form-control">
-            <option value="Commercial Land">Commercial Land (Prayagraj)</option>
-            <option value="Shankargarh">Shankargarh Plots</option>
-            <option value="Chitrakoot">Chitrakoot Corridors</option>
-            <option value="Agricultural Land">Agricultural Land</option>
-            <option value="Commercial Highway">Commercial Highway Land</option>
-            <option value="Other">Other</option>
+            <option value="Shankargarh">Shankargarh</option>
+            <option value="Chitrakoot–Prayagraj Corridor">Chitrakoot–Prayagraj Corridor</option>
+            <option value="Soraon (Ganga Expressway)">Soraon (Ganga Expressway)</option>
+            <option value="Naini">Naini</option>
+            <option value="Other / Not sure">Other / Not sure</option>
           </select>
         </div>
 

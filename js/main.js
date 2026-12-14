@@ -76,7 +76,7 @@ function initMobileMenu() {
   // Close when clicking a nav-link (single-page scroll links)
   navMenu.querySelectorAll('.nav-link').forEach(function (link) {
     link.addEventListener('click', function () {
-      if (window.innerWidth < 640) {
+      if (window.innerWidth < 900) {
         closeMenu();
       }
     });
@@ -115,7 +115,7 @@ function initDropdowns() {
 
     trigger.addEventListener('click', function (e) {
       // Only intercept on mobile
-      if (window.innerWidth >= 640) return;
+      if (window.innerWidth >= 900) return;
       e.preventDefault();
       e.stopPropagation();
 
@@ -132,6 +132,112 @@ function initDropdowns() {
 }
 
 // ============================================================
+// 3B. BROCHURE DROPDOWN (Desktop & Mobile Inline, Keyboard Accessible)
+// ============================================================
+function initBrochureDropdowns() {
+  const brochureDropdowns = document.querySelectorAll('[data-brochure-dropdown]');
+  if (!brochureDropdowns.length) return;
+
+  function closeDropdown(dropdown, returnFocus) {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu   = dropdown.querySelector('.brochure-dropdown-menu');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+    if (returnFocus && toggle) toggle.focus();
+  }
+
+  function closeAll(except) {
+    brochureDropdowns.forEach(function (dd) {
+      if (dd !== except) closeDropdown(dd, false);
+    });
+  }
+
+  brochureDropdowns.forEach(function (dropdown) {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu   = dropdown.querySelector('.brochure-dropdown-menu');
+    const items  = menu ? Array.from(menu.querySelectorAll('.brochure-dropdown-item')) : [];
+    if (!toggle || !menu) return;
+
+    function openDropdown(focusFirst) {
+      closeAll(dropdown);
+      toggle.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      if (focusFirst && items.length) {
+        items[0].focus();
+      }
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeDropdown(dropdown, false);
+      } else {
+        openDropdown(false);
+      }
+    });
+
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        openDropdown(true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        openDropdown(false);
+        if (items.length) items[items.length - 1].focus();
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeDropdown(dropdown, true);
+      }
+    });
+
+    menu.addEventListener('keydown', function (e) {
+      const currentIdx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeDropdown(dropdown, true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
+        if (items[nextIdx]) items[nextIdx].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIdx = currentIdx > 0 ? currentIdx - 1 : items.length - 1;
+        if (items[prevIdx]) items[prevIdx].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        if (items[0]) items[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        if (items.length) items[items.length - 1].focus();
+      }
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        closeDropdown(dropdown, false);
+      });
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    brochureDropdowns.forEach(function (dropdown) {
+      if (!dropdown.contains(e.target)) {
+        closeDropdown(dropdown, false);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeAll(null);
+    }
+  });
+}
+
+// ============================================================
 // 4. BOOK A CALL MODAL
 // ============================================================
 // Opens via #openModal and #floatingCta
@@ -141,22 +247,39 @@ function initDropdowns() {
 function initModal() {
   const modalOverlay = document.getElementById('modalOverlay');
   const modal        = document.getElementById('bookCallModal');
-  const openBtns     = [
-    document.getElementById('openModal'),
-    document.getElementById('floatingCta')
-  ].filter(Boolean);
+  const openBtns     = Array.from(document.querySelectorAll('#openModal, #floatingCta'));
   const closeBtn = document.getElementById('closeModal');
   if (!modalOverlay || !modal) return;
 
-  function openModal() {
+  function setInterestedLocation(locationName) {
+    const locInput = document.getElementById('modal-interested-location');
+    const locHint  = document.getElementById('modalLocationHint');
+    if (locInput) {
+      locInput.value = locationName || '';
+    }
+    if (locHint) {
+      if (locationName) {
+        locHint.textContent = 'Tell us your budget and we will share what is currently available near ' + locationName + '.';
+        locHint.hidden = false;
+      } else {
+        locHint.textContent = '';
+        locHint.hidden = true;
+      }
+    }
+  }
+
+  function openModal(locationName) {
+    setInterestedLocation(locationName || '');
     modalOverlay.classList.add('active');
     document.body.classList.add('modal-open');
     // Focus first focusable input in the modal
-    const firstInput = modal.querySelector('input, select, textarea, button');
+    const firstInput = modal.querySelector('input:not([type="hidden"]), select, textarea, button');
     if (firstInput) {
       setTimeout(function () { firstInput.focus(); }, 100);
     }
   }
+
+  window.openTrustlineCallModal = openModal;
 
   function closeModal() {
     modalOverlay.classList.remove('active');
@@ -166,7 +289,7 @@ function initModal() {
   openBtns.forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
-      openModal();
+      openModal('');
     });
   });
 
@@ -314,6 +437,112 @@ function initPropertyFilter() {
 }
 
 // ============================================================
+// 3B. BROCHURE DROPDOWN (Desktop & Mobile Inline, Keyboard Accessible)
+// ============================================================
+function initBrochureDropdowns() {
+  const brochureDropdowns = document.querySelectorAll('[data-brochure-dropdown]');
+  if (!brochureDropdowns.length) return;
+
+  function closeDropdown(dropdown, returnFocus) {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu   = dropdown.querySelector('.brochure-dropdown-menu');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (menu) menu.hidden = true;
+    if (returnFocus && toggle) toggle.focus();
+  }
+
+  function closeAll(except) {
+    brochureDropdowns.forEach(function (dd) {
+      if (dd !== except) closeDropdown(dd, false);
+    });
+  }
+
+  brochureDropdowns.forEach(function (dropdown) {
+    const toggle = dropdown.querySelector('.brochure-dropdown-toggle');
+    const menu   = dropdown.querySelector('.brochure-dropdown-menu');
+    const items  = menu ? Array.from(menu.querySelectorAll('.brochure-dropdown-item')) : [];
+    if (!toggle || !menu) return;
+
+    function openDropdown(focusFirst) {
+      closeAll(dropdown);
+      toggle.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      if (focusFirst && items.length) {
+        items[0].focus();
+      }
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeDropdown(dropdown, false);
+      } else {
+        openDropdown(false);
+      }
+    });
+
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        openDropdown(true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        openDropdown(false);
+        if (items.length) items[items.length - 1].focus();
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        closeDropdown(dropdown, true);
+      }
+    });
+
+    menu.addEventListener('keydown', function (e) {
+      const currentIdx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeDropdown(dropdown, true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % items.length : 0;
+        if (items[nextIdx]) items[nextIdx].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIdx = currentIdx > 0 ? currentIdx - 1 : items.length - 1;
+        if (items[prevIdx]) items[prevIdx].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        if (items[0]) items[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        if (items.length) items[items.length - 1].focus();
+      }
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        closeDropdown(dropdown, false);
+      });
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    brochureDropdowns.forEach(function (dropdown) {
+      if (!dropdown.contains(e.target)) {
+        closeDropdown(dropdown, false);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeAll(null);
+    }
+  });
+}
+
+// ============================================================
 // 7. SMOOTH SCROLL FOR ANCHOR LINKS
 // ============================================================
 // For all <a href="#..."> that point to an element on the page
@@ -431,6 +660,95 @@ function debounce(fn, delay) {
 }
 
 // ============================================================
+// 10B. PRIME LAND LOCATIONS SHOWCASE (ScrollingFeatureShowcase)
+// ============================================================
+function initPrimeLocationsShowcase() {
+  const container   = document.getElementById('plocsScrollContainer');
+  const stickyPanel = document.getElementById('plocsStickyPanel');
+  const imageTrack  = document.getElementById('plocsImageTrack');
+  const enquireBtn  = document.getElementById('plocsEnquireBtn');
+  if (!container || !stickyPanel || !imageTrack) return;
+
+  const slides = Array.from(container.querySelectorAll('.plocs-slide'));
+  const dots   = Array.from(container.querySelectorAll('.plocs-dot'));
+  if (!slides.length) return;
+
+  let activeIndex = 0;
+
+  function setActiveSlide(newIndex) {
+    activeIndex = newIndex;
+
+    slides.forEach(function (slide, idx) {
+      slide.classList.toggle('is-active', idx === activeIndex);
+    });
+
+    dots.forEach(function (dot, idx) {
+      dot.classList.toggle('is-active', idx === activeIndex);
+      dot.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
+    });
+
+    imageTrack.style.transform = 'translateY(-' + (activeIndex * 100) + '%)';
+
+    const activeSlide = slides[activeIndex];
+    if (activeSlide) {
+      const bgColor   = activeSlide.getAttribute('data-bg-color');
+      const textColor = activeSlide.getAttribute('data-text-color');
+      const ctaText   = activeSlide.getAttribute('data-cta-text');
+      if (bgColor) stickyPanel.style.backgroundColor = bgColor;
+      if (textColor) stickyPanel.style.color = textColor;
+      if (enquireBtn && ctaText) enquireBtn.textContent = ctaText;
+    }
+  }
+
+  function handleScroll() {
+    const scrollableHeight = container.scrollHeight - window.innerHeight;
+    const stepHeight = scrollableHeight / slides.length;
+    const newActiveIndex = stepHeight > 0
+      ? Math.max(0, Math.min(slides.length - 1, Math.floor(container.scrollTop / stepHeight)))
+      : 0;
+
+    if (newActiveIndex !== activeIndex) {
+      setActiveSlide(newActiveIndex);
+    }
+  }
+
+  container.addEventListener('scroll', handleScroll);
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () {
+      const scrollableHeight = container.scrollHeight - window.innerHeight;
+      const stepHeight = scrollableHeight / slides.length;
+      container.scrollTo({ top: stepHeight * index, behavior: 'smooth' });
+    });
+  });
+
+  if (enquireBtn) {
+    enquireBtn.addEventListener('click', function () {
+      const currentSlide = slides[activeIndex];
+      const locationName = currentSlide ? currentSlide.getAttribute('data-location-name') : '';
+      if (typeof window.openTrustlineCallModal === 'function') {
+        window.openTrustlineCallModal(locationName || '');
+      } else {
+        const slug = (locationName || 'prayagraj').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        window.location.href = 'contact.html?location=' + encodeURIComponent(slug);
+      }
+    });
+  }
+
+  container.querySelectorAll('.plocs-slide-img, .plocs-mobile-img').forEach(function (img) {
+    function hideMissingImage() {
+      img.style.display = 'none';
+    }
+    img.addEventListener('error', hideMissingImage);
+    if (img.complete && img.naturalWidth === 0) {
+      hideMissingImage();
+    }
+  });
+
+  setActiveSlide(0);
+}
+
+// ============================================================
 // 11. INIT ON DOM READY
 // ============================================================
 
@@ -438,6 +756,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initNavbarScroll();
   initMobileMenu();
   initDropdowns();
+  initBrochureDropdowns();
   initModal();
   initActiveNavLink();
   initPropertyFilter();
@@ -445,4 +764,5 @@ document.addEventListener('DOMContentLoaded', function () {
   initBackToTop();
   initStickyContactStrip();
   initWhatsAppLinks();
+  initPrimeLocationsShowcase();
 });
