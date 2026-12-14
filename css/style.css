@@ -59,7 +59,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -3280,17 +3280,9 @@ select {
 }
 
 .plocs-scroll-container {
-  height: 100vh;
   width: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   border-top: 1px solid rgba(212, 175, 55, 0.22);
   border-bottom: 1px solid rgba(212, 175, 55, 0.22);
-}
-
-.plocs-scroll-container::-webkit-scrollbar {
-  display: none;
 }
 
 .plocs-spacer {
@@ -3360,7 +3352,7 @@ select {
 
 .plocs-slides-stage {
   position: relative;
-  min-height: 27rem;
+  min-height: 26rem;
   width: 100%;
 }
 
@@ -3404,7 +3396,7 @@ select {
   margin-top: 1rem;
   width: 100%;
   max-width: 360px;
-  height: 200px;
+  height: 170px;
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid rgba(212, 175, 55, 0.28);
@@ -3425,6 +3417,10 @@ select {
   bottom: 4.75rem;
   left: 1.75rem;
   z-index: 2;
+}
+
+.plocs-mobile-cta-btn {
+  display: none;
 }
 
 .plocs-right {
@@ -3548,7 +3544,7 @@ select {
   }
 
   .plocs-slides-stage {
-    min-height: 16rem;
+    min-height: clamp(19rem, 44vh, 26rem);
     height: auto;
   }
 

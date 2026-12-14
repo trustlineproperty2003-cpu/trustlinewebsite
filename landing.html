@@ -139,6 +139,48 @@
       transition: all 0.3s ease;
     }
 
+    .navbar__logo {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .logo__text {
+      font-family: var(--font-rubik);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #17232e;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo__gold {
+      color: #D2A53D;
+    }
+
+    .logo__sub {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #5a6470;
+      margin-top: 4px;
+    }
+
+    .footer-container .logo__text {
+      color: #F5F5F0;
+    }
+
+    .footer-container .logo__gold {
+      color: #D4AF37;
+    }
+
+    .footer-container .logo__sub {
+      color: #9A9A95;
+    }
+
     .brand-logo {
       display: flex;
       align-items: center;
@@ -1433,19 +1475,9 @@
       <header class="header-capsule">
         
         <!-- Logo Lockup -->
-        <a href="#home" class="brand-logo" aria-label="TrustLine Properties Home">
-          <div class="logo-icon">
-            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M7 6H19V11H7V6Z" fill="#17232E"/>
-              <path d="M10 11H15V29H10V11Z" fill="#17232E"/>
-              <path d="M17 14L28 29H22L14 18L17 14Z" fill="#D2A53D"/>
-              <path d="M22 24H30V29H22V24Z" fill="#17232E"/>
-            </svg>
-          </div>
-          <div class="logo-text-group">
-            <span class="logo-title">TRUST LINE</span>
-            <span class="logo-subtitle">PROPERTY</span>
-          </div>
+        <a href="#home" class="navbar__logo" aria-label="TrustLine Properties Home">
+          <span class="logo__text">Trust<span class="logo__gold">Line</span></span>
+          <span class="logo__sub">Properties</span>
         </a>
 
         <!-- Desktop Navigation Links -->
@@ -1880,20 +1912,10 @@
         
         <!-- Brand Col -->
         <div class="footer-col">
-          <div class="brand-logo" style="margin-bottom: 14px;">
-            <div class="logo-icon">
-              <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7 6H19V11H7V6Z" fill="#ffffff"/>
-                <path d="M10 11H15V29H10V11Z" fill="#ffffff"/>
-                <path d="M17 14L28 29H22L14 18L17 14Z" fill="#D2A53D"/>
-                <path d="M22 24H30V29H22V24Z" fill="#ffffff"/>
-              </svg>
-            </div>
-            <div class="logo-text-group">
-              <span class="logo-title" style="color: #ffffff;">TRUST LINE</span>
-              <span class="logo-subtitle">PROPERTY</span>
-            </div>
-          </div>
+          <a href="index.html" class="navbar__logo" aria-label="TrustLine Properties Home" style="margin-bottom: 14px; display:inline-flex;">
+            <span class="logo__text" style="font-size:1.4rem">Trust<span class="logo__gold">Line</span></span>
+            <span class="logo__sub">Properties</span>
+          </a>
           <p class="footer-desc">
             Buy &amp; Sell Land in Prayagraj with Trust. Certified UP RERA Real Estate Specialists.
           </p>

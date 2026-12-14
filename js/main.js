@@ -671,9 +671,21 @@ function initPrimeLocationsShowcase() {
 
   const slides = Array.from(container.querySelectorAll('.plocs-slide'));
   const dots   = Array.from(container.querySelectorAll('.plocs-dot'));
+  const mobileCtaBtns = Array.from(container.querySelectorAll('.plocs-mobile-cta-btn'));
   if (!slides.length) return;
 
+  const desktopMq = window.matchMedia('(min-width: 768px)');
   let activeIndex = 0;
+  let desktopListenersAttached = false;
+
+  function openLocationEnquiry(locationName) {
+    if (typeof window.openTrustlineCallModal === 'function') {
+      window.openTrustlineCallModal(locationName || '');
+    } else {
+      const slug = (locationName || 'prayagraj').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      window.location.href = 'contact.html?location=' + encodeURIComponent(slug);
+    }
+  }
 
   function setActiveSlide(newIndex) {
     activeIndex = newIndex;
@@ -700,11 +712,23 @@ function initPrimeLocationsShowcase() {
     }
   }
 
-  function handleScroll() {
-    const scrollableHeight = container.scrollHeight - window.innerHeight;
+  function getScrollMetrics() {
+    const containerTop = container.getBoundingClientRect().top + window.scrollY;
+    const scrollableHeight = Math.max(0, container.offsetHeight - window.innerHeight);
     const stepHeight = scrollableHeight / slides.length;
-    const newActiveIndex = stepHeight > 0
-      ? Math.max(0, Math.min(slides.length - 1, Math.floor(container.scrollTop / stepHeight)))
+    return {
+      containerTop: containerTop,
+      scrollableHeight: scrollableHeight,
+      stepHeight: stepHeight
+    };
+  }
+
+  function handleScroll() {
+    if (!desktopMq.matches) return;
+    const metrics = getScrollMetrics();
+    const scrollInside = Math.max(0, Math.min(metrics.scrollableHeight, window.scrollY - metrics.containerTop));
+    const newActiveIndex = metrics.stepHeight > 0
+      ? Math.max(0, Math.min(slides.length - 1, Math.floor((scrollInside + 2) / metrics.stepHeight)))
       : 0;
 
     if (newActiveIndex !== activeIndex) {
@@ -712,13 +736,50 @@ function initPrimeLocationsShowcase() {
     }
   }
 
-  container.addEventListener('scroll', handleScroll);
+  function enableDesktopMode() {
+    if (!desktopListenersAttached) {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
+      desktopListenersAttached = true;
+    }
+    setActiveSlide(0);
+    handleScroll();
+  }
+
+  function disableDesktopMode() {
+    if (desktopListenersAttached) {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      desktopListenersAttached = false;
+    }
+    activeIndex = 0;
+    imageTrack.style.transform = '';
+    stickyPanel.style.backgroundColor = '';
+    stickyPanel.style.color = '';
+  }
+
+  function syncShowcaseMode() {
+    if (desktopMq.matches) {
+      enableDesktopMode();
+    } else {
+      disableDesktopMode();
+    }
+  }
+
+  if (typeof desktopMq.addEventListener === 'function') {
+    desktopMq.addEventListener('change', syncShowcaseMode);
+  } else if (typeof desktopMq.addListener === 'function') {
+    desktopMq.addListener(syncShowcaseMode);
+  }
 
   dots.forEach(function (dot, index) {
     dot.addEventListener('click', function () {
-      const scrollableHeight = container.scrollHeight - window.innerHeight;
-      const stepHeight = scrollableHeight / slides.length;
-      container.scrollTo({ top: stepHeight * index, behavior: 'smooth' });
+      if (!desktopMq.matches) return;
+      const metrics = getScrollMetrics();
+      window.scrollTo({
+        top: metrics.containerTop + (metrics.stepHeight * index),
+        behavior: 'smooth'
+      });
     });
   });
 
@@ -726,14 +787,15 @@ function initPrimeLocationsShowcase() {
     enquireBtn.addEventListener('click', function () {
       const currentSlide = slides[activeIndex];
       const locationName = currentSlide ? currentSlide.getAttribute('data-location-name') : '';
-      if (typeof window.openTrustlineCallModal === 'function') {
-        window.openTrustlineCallModal(locationName || '');
-      } else {
-        const slug = (locationName || 'prayagraj').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        window.location.href = 'contact.html?location=' + encodeURIComponent(slug);
-      }
+      openLocationEnquiry(locationName);
     });
   }
+
+  mobileCtaBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLocationEnquiry(btn.getAttribute('data-location-name') || '');
+    });
+  });
 
   container.querySelectorAll('.plocs-slide-img, .plocs-mobile-img').forEach(function (img) {
     function hideMissingImage() {
@@ -745,7 +807,7 @@ function initPrimeLocationsShowcase() {
     }
   });
 
-  setActiveSlide(0);
+  syncShowcaseMode();
 }
 
 // ============================================================

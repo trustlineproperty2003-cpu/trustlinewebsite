@@ -998,6 +998,292 @@
 }
 
 /* ============================================================
+   PROPERTIES PAGE MOBILE OPTIMIZATION (max-width: 767px)
+   Scoped to properties.html & .plocs-* so desktop and other pages are untouched
+   ============================================================ */
+@media (max-width: 767px) {
+  html:has(body.page-properties),
+  body.page-properties {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body.page-properties main,
+  body.page-properties .plocs-section,
+  body.page-properties .footer {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Listing cards / hero mobile layout */
+  body.page-properties .page-hero {
+    min-height: 185px;
+    padding-top: 84px;
+  }
+
+  body.page-properties .page-hero__content {
+    padding: 18px 16px;
+  }
+
+  body.page-properties .page-hero__breadcrumb {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+  }
+
+  body.page-properties .properties-grid,
+  body.page-properties .properties-grid--two {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  body.page-properties .property-card {
+    padding: 20px 16px;
+  }
+
+  body.page-properties .property-card__desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  body.page-properties .property-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  body.page-properties .property-card__actions .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  body.page-properties .property-card__actions a[href^="tel:"],
+  body.page-properties .property-card__actions a[href*="wa.me"] {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  /* Area Guide Showcase: stacked static cards on mobile */
+  body.page-properties .plocs-section {
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+
+  body.page-properties .plocs-header {
+    padding: 0 16px;
+    margin-bottom: 24px;
+  }
+
+  body.page-properties .plocs-header .section-title {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+
+  body.page-properties .plocs-header .section-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  body.page-properties .plocs-scroll-container {
+    height: auto;
+    overflow: visible;
+    border-top: none;
+    border-bottom: none;
+    padding: 0 16px;
+  }
+
+  body.page-properties .plocs-spacer {
+    height: auto;
+  }
+
+  body.page-properties .plocs-sticky-panel {
+    position: static;
+    height: auto;
+    width: 100%;
+    display: block;
+    transition: none;
+    background-color: transparent !important;
+    color: var(--text) !important;
+  }
+
+  body.page-properties .plocs-grid {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  body.page-properties .plocs-left {
+    position: static;
+    display: block;
+    padding: 0;
+    border-right: none;
+  }
+
+  body.page-properties .plocs-pagination,
+  body.page-properties .plocs-cta-wrap,
+  body.page-properties .plocs-right {
+    display: none;
+  }
+
+  body.page-properties .plocs-slides-stage {
+    position: static;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  body.page-properties .plocs-slide {
+    position: static;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 16px;
+  }
+
+  body.page-properties .plocs-mobile-thumb {
+    order: -1;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 180px;
+    margin: 0 0 14px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  body.page-properties .plocs-slide-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  body.page-properties .plocs-slide-desc {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  body.page-properties .plocs-mobile-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    padding: 12px 18px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  body.page-properties .plocs-seo-wrap {
+    margin-top: 28px;
+    padding: 0 16px;
+  }
+
+  body.page-properties .plocs-seo-box {
+    padding: 20px 16px;
+  }
+
+  body.page-properties .plocs-seo-item {
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  /* Enquiry / Book a Call Modal on Mobile */
+  body.page-properties .modal-overlay {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    align-items: center;
+  }
+
+  body.page-properties .modal {
+    margin: 0;
+    max-width: calc(100vw - 24px);
+    max-height: calc(92dvh - env(safe-area-inset-bottom));
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transition: opacity 150ms ease;
+  }
+
+  body.page-properties .modal__header {
+    padding: 22px 64px 0 18px;
+  }
+
+  body.page-properties .modal__close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    top: 14px;
+    right: 14px;
+    font-size: 1.35rem;
+    color: var(--text);
+    border: 1px solid var(--border-subtle);
+  }
+
+  body.page-properties .modal__body {
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  body.page-properties .modal .form-input,
+  body.page-properties .modal input,
+  body.page-properties .modal select,
+  body.page-properties .modal textarea {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  body.page-properties .modal .btn--full,
+  body.page-properties .modal button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Floating Book a Call Button & Footer Safe Padding */
+  body.page-properties .floating-cta {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: 14px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    min-height: 42px;
+  }
+
+  body.page-properties .floating-cta::before {
+    animation: none !important;
+    display: none;
+  }
+
+  body.page-properties.modal-open .floating-cta {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  body.page-properties .footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  body.page-properties .footer__copyright {
+    white-space: normal;
+  }
+}
+
+/* ============================================================
    PRINT STYLES
    ============================================================ */
 
@@ -1079,6 +1365,13 @@
 
   .float-anim {
     animation: none;
+  }
+
+  .plocs-slide,
+  .plocs-image-track,
+  .plocs-sticky-panel,
+  .plocs-dot {
+    transition: none !important;
   }
 }
 
